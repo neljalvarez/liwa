@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "NANO",
+  "short_name": "NANO",
+  "version": "1.0.0",
+  "description": "Keyboard-first AI study helper. Select a region or highlight a question and get a short answer in the corner.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "NANO",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_page": "options.html",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*"
+  ],
+  "optional_host_permissions": ["http://localhost/*", "http://127.0.0.1/*", "https://*/*", "http://*/*"],
+  "commands": {
+    "region-capture": {
+      "suggested_key": { "default": "Alt+C" },
+      "description": "Select a screen region to answer"
+    },
+    "analyze-selection": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "Answer the highlighted text"
+    },
+    "analyze-visible": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "Answer the question visible on screen"
+    },
+    "toggle-explanation": {
+      "suggested_key": { "default": "Alt+Shift+E" },
+      "description": "Expand or collapse the explanation"
+    }
+  }
+}

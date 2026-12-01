@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NANO settings</title>
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+    #saved { font-size: 12px; color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+    #saved.on { opacity: 1; }
+    .keyrow { display: flex; gap: 6px; }
+    .stack { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .history li { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .history .q { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>NANO</h1>
+    <span id="saved">Saved</span>
+  </header>
+
+  <section>
+    <h2>Connection</h2>
+    <div class="row">
+      <label for="provider">Provider<span class="sub">Gemini has a free tier. Claude Pro does not include API access.</span></label>
+      <select id="provider">
+        <option value="gemini">Google Gemini</option>
+        <option value="anthropic">Anthropic (Claude API)</option>
+        <option value="openai">OpenAI</option>
+        <option value="compatible">Local / OpenAI-compatible</option>
+      </select>
+    </div>
+    <div class="row" id="baseUrlRow" hidden>
+      <label for="baseUrl">Server URL<span class="sub">e.g. http://localhost:11434/v1 (Ollama) or http://localhost:1234/v1 (LM Studio)</span></label>
+      <input id="baseUrl" type="url" spellcheck="false" />
+    </div>
+    <div class="row">
+      <label for="apiKey">API key<span class="sub" id="keyHelp">Stored only on this device. Never synced.</span></label>
+      <div class="keyrow">
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key" />
+        <button id="showKey" type="button" aria-label="Show key">Show</button>
+      </div>
+    </div>
+    <div class="row">
+      <label for="model">Model<span class="sub">Use a vision model for screenshots.</span></label>
+      <div class="keyrow">
+        <input id="model" type="text" list="modelList" spellcheck="false" />
+        <datalist id="modelList"></datalist>
+        <button id="loadModels" type="button">Load</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label">Test connection<span class="sub" id="testOut">Sends one tiny test question.</span></span>
+      <button id="test" class="primary" type="button">Test</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Answers</h2>
+    <div class="row">
+      <span class="label">Default mode<span class="sub">Quick: answer only · Explanation · Hint: no answer · Verify: checks your working</span></span>
+      <div class="seg" id="mode">
+        <button type="button" data-v="quick">Quick</button>
+        <button type="button" data-v="explain">Explain</button>
+        <button type="button" data-v="hint">Hint</button>
+        <button type="button" data-v="verify">Verify</button>
+      </div>
+    </div>
+    <div class="row">
+      <label for="textSize">Text size<span class="sub" id="textSizeOut"></span></label>
+      <input id="textSize" type="range" min="11" max="18" step="1" />
+    </div>
+    <div class="row">
+      <label for="position">Position</label>
+      <select id="position">
+        <option value="bottom-right">Bottom right</option>
+        <option value="bottom-left">Bottom left</option>
+        <option value="top-right">Top right</option>
+        <option value="top-left">Top left</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="theme">Text colour<span class="sub">Auto picks dark or light text from the page behind it.</span></label>
+      <select id="theme">
+        <option value="auto">Auto contrast</option>
+        <option value="system">Follow system</option>
+        <option value="light">Dark text (light pages)</option>
+        <option value="dark">Light text (dark pages)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="displaySeconds">Hide answer after</label>
+      <select id="displaySeconds">
+        <option value="0">Never (Esc to dismiss)</option>
+        <option value="5">5 seconds</option>
+        <option value="10">10 seconds</option>
+        <option value="20">20 seconds</option>
+        <option value="60">1 minute</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="timeoutSeconds">Request timeout</label>
+      <select id="timeoutSeconds">
+        <option value="20">20 seconds</option>
+        <option value="45">45 seconds</option>
+        <option value="90">90 seconds</option>
+      </select>
+    </div>
+  </section>
+
+  <section>
+    <h2>Websites</h2>
+    <div class="row">
+      <label for="allSites">Allow on all websites<span class="sub">Otherwise NANO only answers on the sites listed below.</span></label>
+      <span class="switch"><input id="allSites" type="checkbox" /><span></span></span>
+    </div>
+    <div class="row">
+      <label for="newSite">Add a website</label>
+      <div class="keyrow">
+        <input id="newSite" type="text" placeholder="example.com" spellcheck="false" />
+        <button id="addSite" type="button">Add</button>
+      </div>
+    </div>
+    <ul class="list" id="sites"></ul>
+  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <ul class="list" id="shortcuts"></ul>
+    <div class="row">
+      <span class="label">Change shortcuts<span class="sub">Chrome manages extension shortcuts. If one shows "Not set", another extension already uses it.</span></span>
+      <button id="openShortcuts" type="button">Open</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <p class="small muted" style="margin-bottom:8px">
+      NANO sends data only when you press a shortcut: the region you select, or the text you highlight
+      (Alt+Q sends up to 6,000 characters of on-screen text). It goes straight from your browser to the provider above.
+      Nothing is sent anywhere else. Screenshots are cropped in memory and never stored.
+    </p>
+    <div class="row">
+      <label for="historyEnabled">Keep local history<span class="sub">Off by default. Last 50 answers, stored on this device only.</span></label>
+      <span class="switch"><input id="historyEnabled" type="checkbox" /><span></span></span>
+    </div>
+    <ul class="list history" id="history"></ul>
+    <div class="row">
+      <span class="label"></span>
+      <button id="clearHistory" type="button">Clear history</button>
+    </div>
+  </section>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

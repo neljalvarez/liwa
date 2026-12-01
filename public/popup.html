@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NANO</title>
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    body { width: 300px; }
+    main { padding: 14px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    #host { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row { padding: 7px 0; }
+    #notice { margin: 4px 0 8px; }
+    #region { width: 100%; margin-top: 8px; }
+    footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .keys { line-height: 1.9; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>NANO</h1>
+    <span id="host" class="muted small"></span>
+  </header>
+  <p id="notice" class="small err" hidden></p>
+  <div class="row">
+    <label for="site">On for this site</label>
+    <span class="switch"><input id="site" type="checkbox" /><span></span></span>
+  </div>
+  <div class="row">
+    <label for="all">On for all websites</label>
+    <span class="switch"><input id="all" type="checkbox" /><span></span></span>
+  </div>
+  <div class="row">
+    <span class="label">Mode</span>
+    <div class="seg" id="mode">
+      <button type="button" data-v="quick">Quick</button>
+      <button type="button" data-v="explain">Explain</button>
+      <button type="button" data-v="hint">Hint</button>
+      <button type="button" data-v="verify">Verify</button>
+    </div>
+  </div>
+  <button id="region" class="primary" type="button">Select region</button>
+  <p class="small muted keys" id="keys"></p>
+  <footer>
+    <a href="#" id="settings" class="small">Settings</a>
+    <span class="small muted" id="provider"></span>
+  </footer>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
