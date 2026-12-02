@@ -29,7 +29,8 @@ export const anthropic: ProviderAdapter = {
         headers: headers(apiKey),
         body: JSON.stringify({
           model,
-          max_tokens: 1024,
+          max_tokens: 4096,
+          temperature: 0,
           system,
           messages: [{ role: 'user', content }],
           tools: [

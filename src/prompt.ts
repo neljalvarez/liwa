@@ -15,6 +15,8 @@ Rules:
 10. Explanations are short and educational: the key idea in 1-3 sentences, plus the deciding calculation if there is one.
 11. Set "uncertain" to true only if you have a specific reason to doubt the answer. Never output percentages or confidence scores.
 
+12. Fill "reasoning" FIRST. Work through the question step by step, check every option against it, and verify any calculation a second time before you commit to an answer. The user never sees this field, so be thorough. Your answer fields must agree with your reasoning.
+
 Output only the JSON object described by the schema.`;
 
 const MODE_INSTRUCTIONS: Record<AnswerMode, string> = {
@@ -51,6 +53,7 @@ const QTYPES = [
   'other',
 ];
 export const FIELD_ORDER = [
+  'reasoning',
   'status',
   'question_type',
   'answer_choice',
@@ -67,6 +70,7 @@ export const ANSWER_JSON_SCHEMA = {
   additionalProperties: false,
   required: [...FIELD_ORDER],
   properties: {
+    reasoning: { type: 'string', description: 'Private step-by-step working. Written before the answer.' },
     status: { type: 'string', enum: STATUS },
     question_type: { type: 'string', enum: QTYPES },
     answer_choice: { type: 'string', description: 'Original option label(s), e.g. "B" or "A, D". Empty if none.' },
@@ -84,6 +88,7 @@ export const ANSWER_GEMINI_SCHEMA = {
   required: [...FIELD_ORDER],
   propertyOrdering: [...FIELD_ORDER],
   properties: {
+    reasoning: { type: 'STRING' },
     status: { type: 'STRING', enum: STATUS },
     question_type: { type: 'STRING', enum: QTYPES },
     answer_choice: { type: 'STRING' },

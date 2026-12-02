@@ -18,6 +18,8 @@ export const gemini: ProviderAdapter = {
       generationConfig: {
         responseMimeType: 'application/json',
         responseSchema: ANSWER_GEMINI_SCHEMA,
+        // Fixed seed: asking the same question twice should give the same answer.
+        seed: 7,
       },
     };
 
