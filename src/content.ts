@@ -48,12 +48,12 @@ interface Palette {
 }
 const DARK_TEXT: Palette = {
   color: '#1d1d1f',
-  shadow: '0 0 2px rgba(255,255,255,0.95), 0 0 6px rgba(255,255,255,0.8)',
+  shadow: '0 0 2px #fff, 0 0 3px #fff, 0 0 6px rgba(255,255,255,0.95), 0 0 10px rgba(255,255,255,0.8)',
   error: '#a1261c',
 };
 const LIGHT_TEXT: Palette = {
   color: '#f5f5f7',
-  shadow: '0 0 2px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.75)',
+  shadow: '0 0 2px #000, 0 0 3px #000, 0 0 6px rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.75)',
   error: '#ff9e94',
 };
 

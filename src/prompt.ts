@@ -17,6 +17,10 @@ Rules:
 
 12. Fill "reasoning" FIRST. Work through the question step by step, check every option against it, and verify any calculation a second time before you commit to an answer. The user never sees this field, so be thorough. Your answer fields must agree with your reasoning.
 
+13. Questions often share an intro passage, graph, table or diagram placed BEFORE them. Read it first and use EVERY given condition (starting values, units, constants, definitions). Never replace a stated given with an assumption. If a needed value is truly missing, say so in "issue" instead of assuming it.
+14. Read graphs and tables carefully: note the axis scales and units, then compute step by step (for example areas under curves, slopes, totals) and double-check the signs and the final sum.
+15. If the input contains SEVERAL numbered questions, answer ALL of them. Put the pairs in answer_text separated by three spaces, for example "1 · B   2 · C", and leave answer_choice empty. Keep the original question numbers and option letters. Explain each question briefly, labelled by number.
+
 Output only the JSON object described by the schema.`;
 
 const MODE_INSTRUCTIONS: Record<AnswerMode, string> = {

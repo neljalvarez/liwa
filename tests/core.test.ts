@@ -135,3 +135,8 @@ test('restricted pages are detected', () => {
   assert.equal(isRestrictedUrl('https://example.com'), false);
   assert.equal(isRestrictedUrl(undefined), true);
 });
+
+test('several questions render on one line', () => {
+  const r = renderAnswer(parseAnswer({ ...base, answer_choice: '', answer_text: '1 · B   2 · C' }, 'quick'), 'quick');
+  assert.equal(r.main, '1 · B   2 · C');
+});
